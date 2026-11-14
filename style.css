@@ -1175,7 +1175,9 @@ section[id] {
   background-position: center 50;
   background-repeat: no-repeat;
   background-attachment: scroll;
-  min-height: 80vh;
+  /* era 80vh, cuando el formulario estaba siempre abierto. Con la barra cerrada eso
+     dejaba media pantalla de foto vacia abajo. Abierto el bloque crece solo. */
+  min-height: 50vh;
   overflow: hidden;
 }
 
@@ -1205,6 +1207,14 @@ section[id] {
     padding: 28px 18px;
     border-radius: 16px;
   }
+}
+
+/* La tarjeta del formulario es la unica de las dos de este bloque que lleva barra: el
+   relleno lo ponen la barra y el panel, para que la barra ocupe la tarjeta entera.
+   La otra tarjeta, la del titulo, queda como estaba. */
+.bloque-contacto .row.justify-content-center > div.tarjeta-contacto {
+  padding: 0;
+  overflow: hidden;
 }
 
 .titulo-contacto {
@@ -1907,6 +1917,314 @@ button:focus-visible,
   border-radius: 6px;
 }
 
+/*---------------------- SEMINARIOS -------------------- */
+.bloque-seminarios {
+  background-color: #0d0d0d;
+  background-image: radial-gradient(ellipse at bottom, #1f1a00 0%, #0d0d0d 65%);
+}
+
+.titulo-seminarios {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #efb810;
+  text-transform: uppercase;
+  text-shadow: 1px 1px 2px #000;
+}
+
+@media (max-width: 575px) {
+  .titulo-seminarios {
+    font-size: 2rem;
+  }
+}
+
+.tarjeta-seminario {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(239, 184, 16, 0.25);
+  border-radius: 24px;
+  /* el relleno lo ponen la barra y el panel, para que la barra ocupe la tarjeta entera */
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* ---- Los datos de las clases, arriba de la barra ---- */
+.datos-seminario {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.clase-seminario {
+  /* 160 y no 200: con 200 las cuatro tarjetas no entraban por poco en una fila de
+     escritorio y la del monto se iba sola abajo */
+  flex: 1 1 160px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(239, 184, 16, 0.2);
+  border-radius: 16px;
+  padding: 18px 20px;
+  text-align: center;
+}
+
+.clase-dia {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: #efb810;
+}
+
+.clase-dato {
+  margin: 4px 0 0;
+  font-size: 0.95rem;
+  color: #ffffffc4;
+}
+
+@media (max-width: 575px) {
+  /* de a dos por fila en vez de una abajo de la otra */
+  .clase-seminario {
+    flex: 1 1 130px;
+    padding: 14px 10px;
+  }
+
+  .clase-dia {
+    font-size: 0.95rem;
+  }
+
+  .clase-dato {
+    font-size: 0.85rem;
+  }
+}
+
+/* ---- La barra que abre un formulario. La usan seminarios y "Conecta conmigo" ---- */
+.barra-desplegable {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: 100%;
+  padding: 26px 32px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  color: #fff;
+  transition: background-color 0.3s ease;
+}
+
+.barra-desplegable:hover,
+.barra-desplegable:focus-visible {
+  background-color: rgba(239, 184, 16, 0.1);
+}
+
+/* abierta, la barra pasa a ser el encabezado del formulario */
+.barra-desplegable[aria-expanded="true"] {
+  border-bottom: 1px solid rgba(239, 184, 16, 0.25);
+}
+
+.barra-desplegable-titulo {
+  display: block;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #efb810;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.barra-desplegable-sub {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.98rem;
+  color: #ffffffb8;
+}
+
+.barra-desplegable-icono {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: #efb810;
+  color: #000;
+  transition: transform 0.35s ease;
+}
+
+.barra-desplegable[aria-expanded="true"] .barra-desplegable-icono {
+  transform: rotate(180deg);
+}
+
+/* ---- El panel que se despliega ---- */
+/* Las filas de grilla de 0fr a 1fr son la unica forma de animar hacia la altura real del
+   contenido: con max-height habria que adivinar un numero, y si el formulario crece
+   (los campos del adulto responsable) el panel queda cortado. */
+.panel-desplegable {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s ease;
+}
+
+.panel-desplegable.abierto {
+  grid-template-rows: 1fr;
+}
+
+.panel-desplegable-interior {
+  overflow: hidden;
+  /* cerrado no se puede tabular ni lo leen los lectores de pantalla; el retardo deja que
+     termine el cierre antes de esconderlo */
+  visibility: hidden;
+  transition: visibility 0s linear 0.45s;
+}
+
+.panel-desplegable.abierto .panel-desplegable-interior {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.panel-desplegable form {
+  padding: 32px 32px 36px;
+}
+
+.panel-desplegable .estado-seminario,
+.panel-desplegable #mensaje-confirmacion {
+  margin: 0 32px 32px;
+}
+
+@media (max-width: 767px) {
+  .tarjeta-seminario {
+    border-radius: 16px;
+  }
+
+  .barra-desplegable {
+    padding: 20px 18px;
+    gap: 12px;
+  }
+
+  .barra-desplegable-titulo {
+    font-size: 1.2rem;
+  }
+
+  .barra-desplegable-sub {
+    font-size: 0.9rem;
+  }
+
+  .barra-desplegable-icono {
+    width: 36px;
+    height: 36px;
+  }
+
+  .panel-desplegable form {
+    padding: 24px 18px 28px;
+  }
+
+  .panel-desplegable .estado-seminario,
+  .panel-desplegable #mensaje-confirmacion {
+    margin: 0 18px 24px;
+  }
+}
+
+/* El formulario de contacto usa solo placeholders. Aca son diez campos, asi que las
+   etiquetas van visibles: con placeholders se pierde de que era cada casillero
+   apenas empezas a escribir. */
+.label-seminario {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #efb810;
+  letter-spacing: 0.3px;
+}
+
+.opcional-seminario {
+  font-weight: 400;
+  text-transform: none;
+  color: #ffffffa8;
+}
+
+/* Las opciones del desplegable las dibuja el sistema operativo, no la pagina: sobre el
+   fondo claro del .form-control quedaban en blanco sobre blanco en Windows. */
+.bloque-seminarios select.form-control option {
+  background-color: #1a1a1a;
+  color: #fff;
+}
+
+.check-seminario .form-check-input {
+  width: 1.3em;
+  height: 1.3em;
+  margin-top: 0.15em;
+  background-color: rgba(255, 255, 255, 0.39);
+  border: 1px solid rgba(239, 184, 16, 0.5);
+}
+
+.check-seminario .form-check-input:checked {
+  background-color: #efb810;
+  border-color: #efb810;
+}
+
+.check-seminario .form-check-input:focus {
+  box-shadow: none;
+}
+
+.check-seminario .form-check-label {
+  padding-left: 8px;
+  font-size: 1.05rem;
+}
+
+.bloque-tutor {
+  border-left: 3px solid rgba(239, 184, 16, 0.5);
+  padding-left: 18px;
+}
+
+.aviso-tutor {
+  font-size: 0.95rem;
+  color: #ffffffc4;
+}
+
+/* Trampa de spam: fuera de la pantalla, no oculta con display:none, porque los robots
+   que miran el CSS saltean lo que esta en display:none. */
+.trampa-bots {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.estado-seminario {
+  text-align: center;
+  font-weight: 600;
+  font-size: 1.05rem;
+  padding: 14px 18px;
+  border-radius: 12px;
+}
+
+.estado-seminario.estado-ok {
+  color: #d4ffd4;
+  background: rgba(40, 167, 69, 0.18);
+  border: 1px solid rgba(40, 167, 69, 0.5);
+}
+
+.estado-seminario.estado-error {
+  color: #ffd9d9;
+  background: rgba(220, 53, 69, 0.18);
+  border: 1px solid rgba(220, 53, 69, 0.5);
+}
+
+.estado-seminario.estado-aviso {
+  color: #fff3cd;
+  background: rgba(239, 184, 16, 0.15);
+  border: 1px solid rgba(239, 184, 16, 0.5);
+}
+
+.estado-seminario a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
 /* Windows y macOS tienen una opcion de "reducir movimiento". Cuando esta activada se
    desactiva lo que mueve el contenido de golpe (el salto suave entre secciones y la
    entrada deslizada de los bloques), que es lo que puede marear.
@@ -1924,6 +2242,14 @@ button:focus-visible,
   .fade-right {
     opacity: 1;
     transform: none;
+    transition: none;
+  }
+
+  /* los dos formularios desplegables abren y cierran de una, sin el deslizamiento:
+     es lo unico del despliegue que corre el resto de la pagina hacia abajo.
+     La flecha de la barra sigue girando, que es chica y no mueve nada. */
+  .panel-desplegable,
+  .panel-desplegable-interior {
     transition: none;
   }
 }

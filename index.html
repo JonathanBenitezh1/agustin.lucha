@@ -101,6 +101,7 @@
       <ul class="navbar-nav">
         <li class="nav-item"><a class="nav-link text-white" href="#historia">Historia</a></li>
         <li class="nav-item"><a class="nav-link text-white" href="#logros">Logros</a></li>
+        <li class="nav-item"><a class="nav-link text-white" href="#seminarios">Seminarios</a></li>
         <li class="nav-item"><a class="nav-link text-white" href="#contacto">Contacto</a></li>
         <!-- Botón Patrociná visible solo en mobile dentro del menú -->
         <li class="nav-item d-lg-none mt-2">
@@ -849,6 +850,179 @@
   </div>
 </section>
 <!--       CONECTA CONMIGO        -->
+<!--       SEMINARIOS       -->
+<section id="seminarios" class="bloque-seminarios text-white py-5">
+  <div class="container px-4 px-md-5">
+    <div class="row justify-content-center text-center mb-4">
+      <div class="col-lg-8 fade-up">
+        <h2 class="titulo-seminarios">Seminarios</h2>
+        <p class="lead mb-0">Dos clases abiertas para luchadores de todos los niveles. Son independientes: venís a la que te quede mejor, o a las dos.</p>
+      </div>
+    </div>
+
+    <div class="row justify-content-center mb-4">
+      <div class="col-12 col-md-11 col-lg-9">
+        <div class="datos-seminario fade-up">
+          <div class="clase-seminario">
+            <p class="clase-dia">Sábado 19 de diciembre</p>
+            <p class="clase-dato">18:00 a 20:30</p>
+          </div>
+          <div class="clase-seminario">
+            <p class="clase-dia">Domingo 20 de diciembre</p>
+            <p class="clase-dato">10:30 a 12:30</p>
+          </div>
+          <div class="clase-seminario">
+            <p class="clase-dia">Faraday 5167</p>
+            <p class="clase-dato">Ituzaingó</p>
+          </div>
+          <div class="clase-seminario">
+            <p class="clase-dia">$25.000</p>
+            <p class="clase-dato">por clase</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-11 col-lg-9">
+        <div class="tarjeta-seminario fade-up">
+
+          <!-- La barra es el unico boton visible al llegar: el formulario completo son diez
+               campos, y abiertos de entrada asustan y empujan toda la pagina para abajo. -->
+          <button type="button" class="barra-desplegable" aria-expanded="false" aria-controls="panelSeminario" data-anclas="#seminarios">
+            <span class="barra-desplegable-texto">
+              <span class="barra-desplegable-titulo">Anotarme a un seminario</span>
+              <span class="barra-desplegable-sub">Elegís el día, dejás tus datos y te llega la confirmación por mail</span>
+            </span>
+            <span class="barra-desplegable-icono" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor"><path d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708Z"/></svg>
+            </span>
+          </button>
+
+          <div class="panel-desplegable" id="panelSeminario">
+            <div class="panel-desplegable-interior">
+              <!-- data-endpoint es la URL del script de Google que recibe las inscripciones.
+                   Si se la borra o se la vuelve a poner en PEGAR_URL_DEL_SCRIPT, el formulario
+                   deja de mandar y avisa que las inscripciones no estan abiertas, en vez de
+                   perderlas. Ver _docs/formulario-seminarios.md -->
+              <form id="formulario-seminario" class="row g-3" data-endpoint="https://script.google.com/macros/s/AKfycbx1-hSukNUIULLp0K06vp55zEejZyYfPl4ujBbMpu1YM-YiVyRqZkR8xCv2gwUd7b8OkA/exec">
+
+                <div class="col-12">
+                  <label class="label-seminario" for="semSeminario">¿A qué clase te querés anotar?</label>
+                  <!-- EDITAR: una <option> por clase abierta. El texto tiene que coincidir letra
+                       por letra con las claves de SEMINARIOS en el script de Google: de ahi salen
+                       el horario, la direccion y el monto del mail de confirmacion. -->
+                  <select class="form-control form-control-lg" id="semSeminario" name="seminario" required>
+                    <option value="">Elegí una opción</option>
+                    <option>Sábado 19 de diciembre - 18:00 a 20:30</option>
+                    <option>Domingo 20 de diciembre - 10:30 a 12:30</option>
+                    <option>Las dos clases - sábado y domingo</option>
+                  </select>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <label class="label-seminario" for="semNombre">Nombre y apellido</label>
+                  <input type="text" class="form-control form-control-lg" id="semNombre" name="nombre" autocomplete="name" required>
+                </div>
+
+                <div class="col-6 col-md-3">
+                  <label class="label-seminario" for="semEdad">Edad</label>
+                  <input type="number" class="form-control form-control-lg" id="semEdad" name="edad" min="4" max="99" inputmode="numeric" required>
+                </div>
+
+                <div class="col-6 col-md-3">
+                  <label class="label-seminario" for="semPeso">Peso (kg)</label>
+                  <input type="number" class="form-control form-control-lg" id="semPeso" name="peso" min="20" max="200" inputmode="numeric" required>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <label class="label-seminario" for="semEmail">Email</label>
+                  <input type="email" class="form-control form-control-lg" id="semEmail" name="email" autocomplete="email" required>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <label class="label-seminario" for="semTelefono">Teléfono (WhatsApp)</label>
+                  <input type="tel" class="form-control form-control-lg" id="semTelefono" name="telefono" autocomplete="tel" required>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <label class="label-seminario" for="semClub">Club o escuela <span class="opcional-seminario">(opcional)</span></label>
+                  <input type="text" class="form-control form-control-lg" id="semClub" name="club">
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <label class="label-seminario" for="semExperiencia">Experiencia en lucha</label>
+                  <select class="form-control form-control-lg" id="semExperiencia" name="experiencia" required>
+                    <option value="">Elegí una opción</option>
+                    <option>Nunca luché</option>
+                    <option>Menos de un año</option>
+                    <option>Entre uno y tres años</option>
+                    <option>Más de tres años</option>
+                    <option>Compito federado</option>
+                  </select>
+                </div>
+
+                <div class="col-12">
+                  <div class="form-check check-seminario">
+                    <input class="form-check-input" type="checkbox" value="Sí" id="semEsMenor" name="es_menor">
+                    <label class="form-check-label" for="semEsMenor">Soy menor de 18 años</label>
+                  </div>
+                </div>
+
+                <!-- Datos del adulto responsable: ocultos hasta que se marca "soy menor de 18".
+                     El script de la pagina les pone y les saca el required segun la casilla. -->
+                <div class="col-12 bloque-tutor" id="semBloqueTutor" hidden>
+                  <div class="row g-3">
+                    <div class="col-12">
+                      <p class="aviso-tutor mb-0">Si sos menor, necesito los datos del adulto responsable y su autorización para que puedas entrenar.</p>
+                    </div>
+                    <div class="col-12 col-md-6">
+                      <label class="label-seminario" for="semTutorNombre">Nombre del adulto responsable</label>
+                      <input type="text" class="form-control form-control-lg" id="semTutorNombre" name="tutor_nombre">
+                    </div>
+                    <div class="col-12 col-md-6">
+                      <label class="label-seminario" for="semTutorTelefono">Teléfono del adulto responsable</label>
+                      <input type="tel" class="form-control form-control-lg" id="semTutorTelefono" name="tutor_telefono">
+                    </div>
+                    <div class="col-12">
+                      <div class="form-check check-seminario">
+                        <input class="form-check-input" type="checkbox" value="Sí" id="semTutorAutoriza" name="tutor_autoriza">
+                        <label class="form-check-label" for="semTutorAutoriza">El adulto responsable autoriza la participación en el seminario</label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-12">
+                  <label class="label-seminario" for="semObservaciones">Lesiones, condiciones médicas u observaciones <span class="opcional-seminario">(opcional)</span></label>
+                  <textarea class="form-control form-control-lg" id="semObservaciones" name="observaciones" rows="3"></textarea>
+                </div>
+
+                <!-- Trampa para robots de spam: no se ve ni se tabula. Si viene llena, el script
+                     de Google descarta la inscripcion sin guardarla. -->
+                <div class="trampa-bots" aria-hidden="true">
+                  <label for="semWeb">No completar</label>
+                  <input type="text" id="semWeb" name="apodo" tabindex="-1" autocomplete="off">
+                </div>
+
+                <div class="col-12 text-center mt-2">
+                  <button type="submit" class="btn btn-enviar px-5 py-3">
+                    <svg class="icono-enviar" viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M15.854.146a.5.5 0 0 1 .11.54l-5.819 14.547a.75.75 0 0 1-1.329.124l-3.178-4.995L.643 7.184a.75.75 0 0 1 .124-1.33L15.314.037a.5.5 0 0 1 .54.11Z"/></svg>Anotarme
+                  </button>
+                </div>
+
+              </form>
+
+              <p id="estado-seminario" class="estado-seminario" role="status" aria-live="polite" hidden></p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="patrocina" class="bloque-contacto text-white position-relative">
   <div class="overlay-contacto position-absolute top-0 start-0 w-100 h-100"></div>
 
@@ -859,33 +1033,49 @@
       </div>
     </div>
     <div class="row justify-content-center">
-      <div class="col-12 col-md-10 col-lg-8 col-xl-6">
-        <form id="formulario-contacto" action="https://formsubmit.co/destribats79@gmail.com" method="POST" class="row g-3">
-          <input type="hidden" name="_captcha" value="true">
-          <input type="hidden" name="_next" value="https://agustindestribats.com">
-          <input type="hidden" name="_subject" value="Nuevo contacto desde la web de Agustín">
+      <div class="col-12 col-md-10 col-lg-8 tarjeta-contacto">
 
-          <div class="col-12">
-            <input type="text" name="nombre" class="form-control form-control-lg" placeholder="Nombre" required>
+        <button type="button" class="barra-desplegable" aria-expanded="false" aria-controls="panelContacto" data-anclas="#patrocina">
+          <span class="barra-desplegable-texto">
+            <span class="barra-desplegable-titulo">Escribime un mensaje</span>
+            <span class="barra-desplegable-sub">Propuestas de sponsoreo, seminarios o lo que necesites</span>
+          </span>
+          <span class="barra-desplegable-icono" aria-hidden="true">
+            <svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor"><path d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708Z"/></svg>
+          </span>
+        </button>
+
+        <div class="panel-desplegable" id="panelContacto">
+          <div class="panel-desplegable-interior">
+            <form id="formulario-contacto" action="https://formsubmit.co/destribats79@gmail.com" method="POST" class="row g-3">
+              <input type="hidden" name="_captcha" value="true">
+              <input type="hidden" name="_next" value="https://agustindestribats.com">
+              <input type="hidden" name="_subject" value="Nuevo contacto desde la web de Agustín">
+
+              <div class="col-12">
+                <input type="text" name="nombre" class="form-control form-control-lg" placeholder="Nombre" required>
+              </div>
+              <div class="col-12">
+                <input type="email" name="email" class="form-control form-control-lg" placeholder="Email" required>
+              </div>
+              <div class="col-12">
+                <input type="tel" name="telefono" class="form-control form-control-lg" placeholder="Teléfono" required>
+              </div>
+              <div class="col-12">
+                <textarea name="mensaje" rows="5" class="form-control form-control-lg" placeholder="Mensaje" required></textarea>
+              </div>
+              <div class="col-12 text-center">
+                <button type="submit" class="btn btn-enviar px-5 py-3">
+                  <svg class="icono-enviar" viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M15.854.146a.5.5 0 0 1 .11.54l-5.819 14.547a.75.75 0 0 1-1.329.124l-3.178-4.995L.643 7.184a.75.75 0 0 1 .124-1.33L15.314.037a.5.5 0 0 1 .54.11Z"/></svg>Enviar Mensaje
+                </button>
+              </div>
+            </form>
+            <div id="mensaje-confirmacion" class="text-center fw-bold text-success" style="display: none;">
+              Me contactaré a la brevedad.
+            </div>
           </div>
-          <div class="col-12">
-            <input type="email" name="email" class="form-control form-control-lg" placeholder="Email" required>
-          </div>
-          <div class="col-12">
-            <input type="tel" name="telefono" class="form-control form-control-lg" placeholder="Teléfono" required>
-          </div>
-          <div class="col-12">
-            <textarea name="mensaje" rows="5" class="form-control form-control-lg" placeholder="Mensaje" required></textarea>
-          </div>
-          <div class="col-12 text-center">
-            <button type="submit" class="btn btn-enviar px-5 py-3">
-              <svg class="icono-enviar" viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M15.854.146a.5.5 0 0 1 .11.54l-5.819 14.547a.75.75 0 0 1-1.329.124l-3.178-4.995L.643 7.184a.75.75 0 0 1 .124-1.33L15.314.037a.5.5 0 0 1 .54.11Z"/></svg>Enviar Mensaje
-            </button>
-          </div>
-        </form>
-        <div id="mensaje-confirmacion" class="mt-4 text-center fw-bold text-success" style="display: none;">
-          Me contactaré a la brevedad.
         </div>
+
 
       </div>
     </div>
@@ -949,6 +1139,7 @@
           <li><a href="#historia">Mi Historia</a></li>
           <li><a href="#logros">Logros</a></li>
           <li><a href="#entrevistas">Entrevistas</a></li>
+          <li><a href="#seminarios">Seminarios</a></li>
           <li><a href="#contacto">Contacto</a></li>
         </ul>
       </div>
@@ -1008,6 +1199,161 @@ if (formulario) {
 }
 </script>
 
+
+<!-- script barras desplegables -->
+<script>
+  // Las dos barras que abren un formulario, la de seminarios y la de "Conecta conmigo",
+  // funcionan igual, asi que se arman de una sola vez. Cada boton dice que panel abre en
+  // su aria-controls y desde que anclas tiene que llegar abierto en su data-anclas.
+  (function () {
+    function cerrarMenuMobile() {
+      // En celular el menu desplegable queda abierto tapando la seccion a la que se acaba
+      // de saltar. Se cierra con la API de Bootstrap, ya cargada cuando alguien toca.
+      const menu = document.getElementById('navbarNav');
+      if (!menu || !menu.classList.contains('show')) return;
+      if (window.bootstrap && window.bootstrap.Collapse) {
+        window.bootstrap.Collapse.getOrCreateInstance(menu).hide();
+      }
+    }
+
+    document.querySelectorAll('.barra-desplegable').forEach(function (barra) {
+      const panel = document.getElementById(barra.getAttribute('aria-controls'));
+      if (!panel) return;
+
+      function abrir() {
+        panel.classList.add('abierto');
+        barra.setAttribute('aria-expanded', 'true');
+      }
+
+      function cerrar() {
+        panel.classList.remove('abierto');
+        barra.setAttribute('aria-expanded', 'false');
+      }
+
+      barra.addEventListener('click', function () {
+        if (panel.classList.contains('abierto')) cerrar();
+        else abrir();
+      });
+
+      // Si alguien toca "Seminarios" o "Patrocina" es porque se quiere anotar o escribir:
+      // el formulario llega abierto. El click va aparte del hashchange porque volver a
+      // tocar el mismo ancla no dispara hashchange.
+      const anclas = (barra.dataset.anclas || '').split(',')
+        .map(function (a) { return a.trim(); })
+        .filter(Boolean);
+      if (!anclas.length) return;
+
+      anclas.forEach(function (ancla) {
+        document.querySelectorAll('a[href="' + ancla + '"]').forEach(function (enlace) {
+          enlace.addEventListener('click', function () {
+            abrir();
+            cerrarMenuMobile();
+          });
+        });
+      });
+
+      window.addEventListener('hashchange', function () {
+        if (anclas.indexOf(location.hash) !== -1) abrir();
+      });
+
+      if (anclas.indexOf(location.hash) !== -1) abrir();
+    });
+  })();
+</script>
+
+<!-- script inscripcion a seminarios -->
+<script>
+  (function () {
+    const form = document.getElementById('formulario-seminario');
+    if (!form) return;
+
+    const estado = document.getElementById('estado-seminario');
+    const btn = form.querySelector('button[type="submit"]');
+    const textoBtn = btn.innerHTML;
+    const WHATSAPP = 'https://wa.link/83zzk3';
+
+    // Datos del adulto responsable: aparecen y pasan a ser obligatorios solo si es menor.
+    const esMenor = document.getElementById('semEsMenor');
+    const bloqueTutor = document.getElementById('semBloqueTutor');
+    const camposTutor = [
+      document.getElementById('semTutorNombre'),
+      document.getElementById('semTutorTelefono'),
+      document.getElementById('semTutorAutoriza')
+    ];
+
+    function actualizarTutor() {
+      const menor = esMenor.checked;
+      bloqueTutor.hidden = !menor;
+      camposTutor.forEach(campo => {
+        campo.required = menor;
+        if (!menor) {
+          if (campo.type === 'checkbox') campo.checked = false;
+          else campo.value = '';
+        }
+      });
+    }
+
+    esMenor.addEventListener('change', actualizarTutor);
+    actualizarTutor();
+
+    // Para los mensajes que escribimos nosotros, que llevan el link de WhatsApp adentro.
+    function mostrar(tipo, html) {
+      estado.className = 'estado-seminario estado-' + tipo;
+      estado.innerHTML = html;
+      estado.hidden = false;
+    }
+
+    // Para lo que conteste el servidor. Va como texto y no como HTML: si algun dia esa
+    // respuesta llegara a traer etiquetas, se verian escritas en vez de ejecutarse.
+    function mostrarTexto(tipo, texto) {
+      estado.className = 'estado-seminario estado-' + tipo;
+      estado.textContent = texto;
+      estado.hidden = false;
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const endpoint = form.dataset.endpoint;
+
+      // Mientras no este configurado el script de Google no se manda nada al aire:
+      // la persona ve que las inscripciones no estan abiertas y tiene por donde escribir.
+      if (!endpoint || endpoint === 'PEGAR_URL_DEL_SCRIPT') {
+        mostrar('aviso', 'Las inscripciones todavía no están abiertas. Escribime por <a href="' + WHATSAPP + '" target="_blank" rel="noopener">WhatsApp</a> y te aviso en cuanto abran.');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Enviando...';
+      estado.hidden = true;
+
+      fetch(endpoint, {
+        method: 'POST',
+        // URLSearchParams en lugar de FormData: viaja como formulario comun, que es lo
+        // que Apps Script lee en e.parameter y lo que no dispara el preflight de CORS.
+        body: new URLSearchParams(new FormData(form))
+      })
+      .then(r => r.json())
+      .then(data => {
+        if (data && data.ok) {
+          form.reset();
+          actualizarTutor();
+          btn.textContent = 'Inscripción enviada ✓';
+          mostrar('ok', 'Listo, quedó anotada tu inscripción. Te escribo para confirmarte lugar y horario.');
+        } else {
+          btn.disabled = false;
+          btn.innerHTML = textoBtn;
+          mostrarTexto('error', (data && data.mensaje) || 'No pudimos registrar la inscripción. Probá de nuevo en un rato.');
+        }
+      })
+      .catch(() => {
+        btn.disabled = false;
+        btn.innerHTML = textoBtn;
+        mostrar('error', 'No pudimos confirmar la inscripción. Revisá tu conexión y probá de nuevo, o escribime por <a href="' + WHATSAPP + '" target="_blank" rel="noopener">WhatsApp</a>.');
+      });
+    });
+  })();
+</script>
 
 <!-- script logros-->
 <script>
