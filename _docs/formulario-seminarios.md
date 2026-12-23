@@ -26,12 +26,34 @@ inscripciones.
 | `index.html` (seccion `#seminarios`) | La barra desplegable y el formulario, con los campos y la validacion del navegador |
 | `index.html` (script al final) | La apertura de la barra, el envio sin recargar la pagina y los mensajes de resultado |
 | `style.css` (bloque SEMINARIOS) | Los estilos, con la misma estetica del resto del sitio |
-| `_docs/formulario-seminarios.gs` | El codigo que va en Google, todavia sin instalar |
+| `_docs/formulario-seminarios.gs` | El codigo que va en Google. Es una copia: el que corre es el del editor de Apps Script |
 
-**El formulario esta puesto pero desactivado.** El atributo `data-endpoint` del `<form>`
-dice `PEGAR_URL_DEL_SCRIPT`, y mientras diga eso el formulario no manda nada: quien lo
-complete ve "Las inscripciones todavia no estan abiertas" con el link de WhatsApp. Asi se
-puede publicar el sitio sin que quede un formulario roto al aire.
+## Cerrar y reabrir las inscripciones
+
+En `index.html`, la seccion de seminarios tiene un interruptor:
+
+```html
+<section id="seminarios" ... data-inscripciones="cerradas">
+```
+
+- `cerradas`: no se ven fechas ni formulario. Sale "No hay seminarios abiertos por ahora"
+  con un boton de WhatsApp.
+- `abiertas`: se ve todo como en diciembre de 2026.
+
+Quedo en `cerradas` despues del seminario del 19 y 20 de diciembre de 2026.
+
+**Para el proximo seminario, en este orden:**
+
+1. En la planilla, cambiarle el nombre a la hoja `Inscripciones` por
+   `Inscripciones dic 2026`. Es importante: si las filas viejas quedan ahi, el proximo
+   recordatorio de pago le reclama tambien a los que quedaron en Pendiente de diciembre.
+2. En el script, reemplazar las clases viejas de `SEMINARIOS` por las nuevas y revisar
+   `CUPO` y `PAGO`. Guardar y correr **prepararPlanilla**, que crea la hoja vacia y rehace
+   el Resumen.
+3. **Implementar -> Administrar implementaciones -> lapiz -> Nueva version**.
+4. En `index.html`, cambiar las cuatro tarjetas, el texto de arriba y las `<option>`. Las
+   `<option>` tienen que ser identicas a las claves de `SEMINARIOS`.
+5. Poner `data-inscripciones="abiertas"`, probar una inscripcion y publicar.
 
 ## La barra desplegable
 
@@ -41,7 +63,7 @@ arriba, por el pie o por un enlace directo a `agustindestribats.com/#seminarios`
 el que conviene mandar por WhatsApp o pegar en Instagram.
 
 Si alguna vez se quiere que el formulario este abierto de entrada, en `index.html` se le
-agrega la clase `abierto` al `<div class="panel-seminario">` y se le pone
+agrega la clase `abierto` al `<div class="panel-desplegable">` y se le pone
 `aria-expanded="true"` al boton de la barra.
 
 ## Instalacion, paso a paso
@@ -196,8 +218,9 @@ Una fila por persona, en este orden:
 | **F** | **Asistencia** | **Agustin**, desplegable: Sin definir / Presente / Ausente |
 | G a Q | Edad, peso, email, telefono, club, experiencia, datos del adulto, observaciones | El formulario |
 | **R** | **Notas** | **Agustin**, texto libre |
+| **S** | **Último recordatorio** | **El script**, cuando manda un recordatorio de pago |
 
-Las tres columnas que mas se usan estan pegadas al nombre a proposito: marcar pagos y
+Las tres columnas de gestion que mas se usan estan pegadas al nombre a proposito: marcar pagos y
 asistencia no deberia obligar a scrollear por catorce columnas de datos.
 
 Ademas:
@@ -214,6 +237,39 @@ Ademas:
 Una cosa que no se ve pero importa: el script **nunca escribe en las columnas de gestion
 lo que venga del formulario**. Aunque alguien arme un envio a mano diciendo que ya pago,
 la fila entra igual como Pendiente. Esas tres columnas son de Agustin y de nadie mas.
+
+## Recordatorios de pago
+
+La planilla tiene un menu propio, **Seminarios**, arriba al lado de Ayuda. Aparece al
+abrirla; si no esta, cerrar la pestaña y volver a abrir la planilla.
+
+| Opcion | Que hace |
+|---|---|
+| **Ver a quien le falta pagar** | Lista en pantalla quien debe y cuanto. No manda nada |
+| **Mandar recordatorios de pago** | Escribe a todos los que tienen el pago en Pendiente |
+| **Rearmar la planilla** | Vuelve a dejar columnas, titulos y formatos como corresponde |
+
+Antes de mandar nada muestra la lista de quienes lo van a recibir y pide confirmacion. Al
+terminar avisa cuantos salieron y escribe la fecha en la columna **Último recordatorio**.
+
+**Los mails salen de la cuenta de quien toca el menu.** Si lo toca Agustin desde su cuenta,
+salen de su direccion, que es lo ideal. La primera vez que lo use le va a pedir permisos,
+igual que a Jonathan cuando instalo el script.
+
+**A quien NO le llega:**
+
+- a los que figuran como Pagó o Exento,
+- a los que ya recibieron uno hace menos de 3 dias (`DIAS_ENTRE_RECORDATORIOS`),
+- a los que tienen el mail mal escrito.
+
+**Una persona, un mail.** Se agrupa por direccion de correo, no por fila. Si alguien se
+anoto dos veces al mismo seminario recibe un solo recordatorio y por el monto de una sola
+clase: nadie va dos veces al mismo seminario. Si en cambio se anoto al sabado y al domingo
+por separado, el mail lista las dos y suma los $50.000. La fecha del recordatorio se
+escribe en todas sus filas.
+
+Si se llega al limite diario de Gmail, los que quedaron afuera se avisan en el cartel
+final y se les puede mandar al dia siguiente: no quedan marcados como avisados.
 
 ## Compartir la planilla con Agustin
 

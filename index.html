@@ -851,16 +851,29 @@
 </section>
 <!--       CONECTA CONMIGO        -->
 <!--       SEMINARIOS       -->
-<section id="seminarios" class="bloque-seminarios text-white py-5">
+<!-- INTERRUPTOR: data-inscripciones="cerradas" esconde fechas y formulario y muestra el aviso
+     de que no hay seminarios. Para reabrir se pone "abiertas", pero ANTES hay que cargar las
+     fechas nuevas: los pasos estan en _docs/formulario-seminarios.md, "Cerrar y reabrir". -->
+<section id="seminarios" class="bloque-seminarios text-white py-5" data-inscripciones="cerradas">
   <div class="container px-4 px-md-5">
     <div class="row justify-content-center text-center mb-4">
       <div class="col-lg-8 fade-up">
         <h2 class="titulo-seminarios">Seminarios</h2>
-        <p class="lead mb-0">Dos clases abiertas para luchadores de todos los niveles. Son independientes: venís a la que te quede mejor, o a las dos.</p>
+        <p class="lead mb-0 solo-abiertas">Dos clases abiertas para luchadores de todos los niveles. Son independientes: venís a la que te quede mejor, o a las dos.</p>
       </div>
     </div>
 
-    <div class="row justify-content-center mb-4">
+    <div class="row justify-content-center solo-cerradas">
+      <div class="col-12 col-md-10 col-lg-8">
+        <div class="tarjeta-seminario aviso-cerrado fade-up">
+          <p class="aviso-cerrado-titulo">No hay seminarios abiertos por ahora</p>
+          <p class="aviso-cerrado-texto">¿Querés enterarte del próximo? Escribime y te aviso cuando haya fecha.</p>
+          <a href="https://wa.link/83zzk3" target="_blank" rel="noopener" class="btn btn-enviar px-5 py-3">Avisame por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="row justify-content-center mb-4 solo-abiertas">
       <div class="col-12 col-md-11 col-lg-9">
         <div class="datos-seminario fade-up">
           <div class="clase-seminario">
@@ -883,7 +896,7 @@
       </div>
     </div>
 
-    <div class="row justify-content-center">
+    <div class="row justify-content-center solo-abiertas">
       <div class="col-12 col-md-11 col-lg-9">
         <div class="tarjeta-seminario fade-up">
 

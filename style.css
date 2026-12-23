@@ -1949,6 +1949,29 @@ button:focus-visible,
   box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
 }
 
+/* ---- Inscripciones abiertas o cerradas, segun data-inscripciones en la seccion ---- */
+#seminarios[data-inscripciones="cerradas"] .solo-abiertas,
+#seminarios:not([data-inscripciones="cerradas"]) .solo-cerradas {
+  display: none;
+}
+
+.aviso-cerrado {
+  padding: 40px 28px;
+  text-align: center;
+}
+
+.aviso-cerrado-titulo {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #efb810;
+}
+
+.aviso-cerrado-texto {
+  margin: 0 0 24px;
+  color: #ffffffc4;
+}
+
 /* ---- Los datos de las clases, arriba de la barra ---- */
 .datos-seminario {
   display: flex;

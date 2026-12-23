@@ -42,7 +42,7 @@ var CONFIG = {
   CONFIRMAR_AL_INSCRIPTO: true,
 
   // Nombre que firma los mails de confirmacion.
-  FIRMA: 'Agustin Destribats',
+  FIRMA: 'Agustín Destribats',
 
   ZONA: 'America/Argentina/Cordoba',
   IDIOMA: 'es_AR',
@@ -51,6 +51,9 @@ var CONFIG = {
   // lo unico que no sale son los mails. Es para que nadie use el formulario para mandar
   // correo desde esta cuenta a direcciones ajenas, ni para quemar la cuota de Gmail.
   MAILS_POR_HORA: 60,
+
+  // Dias que tienen que pasar antes de volver a recordarle el pago a la misma persona.
+  DIAS_ENTRE_RECORDATORIOS: 3,
 
   // Largo maximo de cada campo. Lo que pase, se corta.
   LARGO: 200,
@@ -128,7 +131,12 @@ var COLUMNAS = [
   { clave: 'tutor_autoriza', titulo: 'Autoriza',            ancho: 90 },
   { clave: 'observaciones',  titulo: 'Observaciones',       ancho: 300 },
 
-  { clave: 'notas', titulo: 'Notas', ancho: 250, gestion: true }
+  { clave: 'notas', titulo: 'Notas', ancho: 250, gestion: true },
+
+  // La completa el script cuando manda un recordatorio de pago. Sirve para no escribirle
+  // dos veces seguidas a la misma persona y para saber a quien ya se le aviso.
+  { clave: 'recordatorio', titulo: 'Último recordatorio', ancho: 160, gestion: true,
+    formato: 'dd/MM/yyyy HH:mm' }
 ];
 
 var OBLIGATORIOS = ['seminario', 'nombre', 'edad', 'peso', 'email', 'telefono', 'experiencia'];
@@ -330,10 +338,15 @@ function prepararPlanilla() {
   var hoja = planilla.getSheetByName(CONFIG.HOJA);
   if (!hoja) hoja = planilla.insertSheet(CONFIG.HOJA);
 
-  // Los titulos primero y afuera del try: si lo demas falla, la planilla igual sirve.
-  if (hoja.getLastRow() === 0) {
-    hoja.appendRow(COLUMNAS.map(function (col) { return col.titulo; }));
+  // Si se agrego una columna a COLUMNAS, la hoja tiene que tener lugar para ella.
+  if (hoja.getMaxColumns() < COLUMNAS.length) {
+    hoja.insertColumnsAfter(hoja.getMaxColumns(), COLUMNAS.length - hoja.getMaxColumns());
   }
+
+  // Los titulos se reescriben siempre, afuera del try: asi aparece una columna nueva y se
+  // arregla solo cualquier titulo que alguien haya pisado sin querer. No toca ningun dato.
+  hoja.getRange(1, 1, 1, COLUMNAS.length)
+      .setValues([COLUMNAS.map(function (col) { return col.titulo; })]);
 
   try { darFormato(hoja); } catch (err) {}
   try { armarResumen(planilla); } catch (err) {}
@@ -581,12 +594,12 @@ function avisarAAgustin(datos) {
     .map(function (col) { return col.titulo + ': ' + datos[col.clave]; });
 
   lineas.push('');
-  lineas.push('Inscripcion registrada el ' + datos.fecha_registro + '.');
+  lineas.push('Inscripción registrada el ' + datos.fecha_registro + '.');
   lineas.push('La planilla completa: ' + SpreadsheetApp.getActiveSpreadsheet().getUrl());
 
   MailApp.sendEmail({
     to: CONFIG.MAIL_AVISO,
-    subject: 'Nueva inscripcion al seminario: ' + datos.nombre,
+    subject: 'Nueva inscripción al seminario: ' + datos.nombre,
     body: lineas.join('\n'),
     replyTo: datos.email
   });
@@ -601,15 +614,15 @@ function confirmarAlInscripto(datos) {
   var cuerpo = [
     'Hola ' + datos.nombre + ',',
     '',
-    'Recibi tu inscripcion a: ' + datos.seminario + '.',
+    'Recibí tu inscripción a: ' + datos.seminario + '.',
     '',
-    clase.cuando ? 'Cuando: ' + clase.cuando : null,
-    clase.donde ? 'Donde: ' + clase.donde : null,
+    clase.cuando ? 'Cuándo: ' + clase.cuando : null,
+    clase.donde ? 'Dónde: ' + clase.donde : null,
     clase.monto ? 'Valor: ' + plata(clase.monto) : null,
     '',
     (clase.monto && PAGO.alias)
-      ? 'Para reservar tu lugar, transferi al alias ' + PAGO.alias + ' y mandame el comprobante respondiendo este mail.'
-      : 'Te escribo en los proximos dias para confirmarte lugar y horario.',
+      ? 'Para reservar tu lugar, transferí al alias ' + PAGO.alias + ' y mandame el comprobante respondiendo este mail.'
+      : 'Te escribo en los próximos días para confirmarte lugar y horario.',
     '',
     'Cualquier duda, respondeme.',
     '',
@@ -623,9 +636,251 @@ function confirmarAlInscripto(datos) {
 
   MailApp.sendEmail({
     to: datos.email,
-    subject: 'Recibi tu inscripcion al seminario',
+    subject: 'Recibí tu inscripción al seminario',
     body: cuerpo,
     name: CONFIG.FIRMA,
     replyTo: CONFIG.MAIL_RESPUESTAS
   });
+}
+
+/* ============================ RECORDATORIOS DE PAGO ============================ */
+
+/**
+ * El menu propio de la planilla. Aparece solo al abrirla, arriba, al lado de Ayuda.
+ *
+ * Importante: los mails salen de la cuenta de QUIEN toca el menu. Si lo toca Agustin,
+ * salen de su direccion; si lo toca Jonathan, de la de Jonathan.
+ */
+function onOpen() {
+  SpreadsheetApp.getUi()
+    .createMenu('Seminarios')
+    .addItem('Ver a quién le falta pagar', 'verPendientes')
+    .addItem('Mandar recordatorios de pago', 'mandarRecordatoriosDePago')
+    .addSeparator()
+    .addItem('Rearmar la planilla', 'prepararPlanilla')
+    .addToUi();
+}
+
+/**
+ * Junta a los que tienen el pago en Pendiente, agrupados por mail.
+ *
+ * Se agrupa por mail y no por fila porque hay gente anotada dos veces: si no, le llegan
+ * dos recordatorios. Y dentro de una misma persona no se suma dos veces la misma clase,
+ * que es lo que pasa cuando alguien manda el formulario repetido: nadie va dos veces al
+ * mismo seminario, asi que se cobra una sola.
+ */
+function buscarPendientes() {
+  var hoja = obtenerHoja();
+  if (hoja.getLastRow() < 2) return [];
+
+  var valores = hoja.getRange(2, 1, hoja.getLastRow() - 1, COLUMNAS.length).getValues();
+
+  var iPago = indiceDe('pago');
+  var iEmail = indiceDe('email');
+  var iNombre = indiceDe('nombre');
+  var iSeminario = indiceDe('seminario');
+  var iMonto = indiceDe('monto');
+  var iRecordatorio = indiceDe('recordatorio');
+
+  var limite = new Date().getTime() - CONFIG.DIAS_ENTRE_RECORDATORIOS * 24 * 60 * 60 * 1000;
+
+  // Primera pasada: que mail ya abono que clase. Hay gente que mando el formulario dos
+  // veces y pago una sola de las dos filas; sin esto le llega un reclamo por algo que ya
+  // pago, que es el peor error posible de los dos lados.
+  var yaSaldado = {};
+  valores.forEach(function (fila) {
+    var estado = String(fila[iPago]).trim();
+    if (estado !== 'Pagó' && estado !== 'Exento') return;
+    var mail = String(fila[iEmail]).trim().toLowerCase();
+    yaSaldado[mail + '|' + String(fila[iSeminario]).trim()] = true;
+  });
+
+  var porMail = {};
+  var orden = [];
+
+  valores.forEach(function (fila, n) {
+    if (String(fila[iPago]).trim() !== 'Pendiente') return;
+
+    var email = String(fila[iEmail]).trim();
+    if (!esEmail(email)) return;
+
+    var clave = email.toLowerCase();
+    var seminario = String(fila[iSeminario]).trim();
+
+    if (yaSaldado[clave + '|' + seminario]) return;
+
+    if (!porMail[clave]) {
+      porMail[clave] = {
+        email: email,
+        nombre: String(fila[iNombre]).trim(),
+        clases: [],
+        total: 0,
+        filas: [],
+        repetidas: 0,
+        recordadoHacePoco: false
+      };
+      orden.push(clave);
+    }
+
+    var persona = porMail[clave];
+    var monto = Number(fila[iMonto]) || 0;
+
+    // La fila se guarda siempre, aunque sea repetida: la fecha del recordatorio se anota
+    // en todas, asi ninguna queda como si no se le hubiera avisado.
+    persona.filas.push(n + 2);
+
+    var yaEstaba = persona.clases.some(function (c) { return c.seminario === seminario; });
+    if (yaEstaba) {
+      persona.repetidas++;
+    } else {
+      persona.clases.push({ seminario: seminario, monto: monto });
+      persona.total += monto;
+    }
+
+    // Se pregunta si el valor sabe hacer getTime() en vez de usar "instanceof Date": el
+    // instanceof falla cuando el objeto viene de otro contexto, y eso es justo lo que pasa
+    // al probar el script afuera de Google. Asi anda en los dos lados.
+    var ultimo = fila[iRecordatorio];
+    var cuando = (ultimo && typeof ultimo.getTime === 'function') ? ultimo.getTime() : NaN;
+    if (!isNaN(cuando) && cuando > limite) persona.recordadoHacePoco = true;
+  });
+
+  return orden.map(function (clave) { return porMail[clave]; });
+}
+
+/** Lista en pantalla quien debe, sin mandar nada. */
+function verPendientes() {
+  var ui = SpreadsheetApp.getUi();
+  var deudores = buscarPendientes();
+
+  if (!deudores.length) {
+    ui.alert('Pagos pendientes', 'No hay nadie con el pago pendiente.', ui.ButtonSet.OK);
+    return;
+  }
+
+  var total = 0;
+  var lineas = deudores.map(function (d) {
+    total += d.total;
+    return '• ' + d.nombre + ' — ' + plata(d.total)
+      + (d.recordadoHacePoco ? '  (ya se le escribio)' : '')
+      + (d.repetidas ? '  (anotado ' + (d.repetidas + 1) + ' veces)' : '');
+  });
+
+  ui.alert(
+    'Falta cobrar ' + plata(total),
+    deudores.length + ' personas:\n\n' + lineas.join('\n'),
+    ui.ButtonSet.OK
+  );
+}
+
+/**
+ * Manda un recordatorio a cada persona con el pago pendiente. Pide confirmacion antes,
+ * con la lista de quienes lo van a recibir.
+ */
+function mandarRecordatoriosDePago() {
+  var ui = SpreadsheetApp.getUi();
+  var deudores = buscarPendientes();
+
+  if (!deudores.length) {
+    ui.alert('Recordatorios', 'No hay nadie con el pago pendiente. No se mando nada.', ui.ButtonSet.OK);
+    return;
+  }
+
+  var aEscribir = deudores.filter(function (d) { return !d.recordadoHacePoco; });
+  var salteados = deudores.length - aEscribir.length;
+
+  if (!aEscribir.length) {
+    ui.alert('Recordatorios',
+      'A las ' + deudores.length + ' personas que deben ya se les escribio hace menos de '
+        + CONFIG.DIAS_ENTRE_RECORDATORIOS + ' dias. No se mando nada.',
+      ui.ButtonSet.OK);
+    return;
+  }
+
+  var lista = aEscribir.map(function (d) { return '• ' + d.nombre + ' — ' + plata(d.total); });
+  var aviso = 'Les va a llegar un mail a:\n\n' + lista.join('\n');
+  if (salteados) {
+    aviso += '\n\nSe saltean ' + salteados + ' que ya recibieron uno hace menos de '
+      + CONFIG.DIAS_ENTRE_RECORDATORIOS + ' dias.';
+  }
+  aviso += '\n\nLos mails salen de tu cuenta de Google. ¿Los mando?';
+
+  if (ui.alert('Mandar ' + aEscribir.length + ' recordatorios', aviso, ui.ButtonSet.YES_NO) !== ui.Button.YES) {
+    return;
+  }
+
+  var hoja = obtenerHoja();
+  var columna = indiceDe('recordatorio') + 1;
+  var ahora = new Date();
+  var quedan = MailApp.getRemainingDailyQuota();
+  var mandados = 0;
+  var fallados = [];
+  var sinCuota = 0;
+
+  aEscribir.forEach(function (d) {
+    if (quedan <= 0) {
+      sinCuota++;
+      return;
+    }
+    try {
+      MailApp.sendEmail({
+        to: d.email,
+        subject: 'Te falta confirmar tu lugar en el seminario',
+        body: textoRecordatorio(d),
+        name: CONFIG.FIRMA,
+        replyTo: CONFIG.MAIL_RESPUESTAS
+      });
+      quedan--;
+      mandados++;
+
+      // Se anota en todas las filas de esa persona, incluidas las repetidas.
+      d.filas.forEach(function (numeroFila) {
+        hoja.getRange(numeroFila, columna).setValue(ahora);
+      });
+    } catch (err) {
+      fallados.push(d.nombre);
+    }
+  });
+
+  var final = 'Mandados: ' + mandados;
+  if (salteados) final += '\nSalteados por recientes: ' + salteados;
+  if (sinCuota) final += '\nSin mandar por limite diario de Gmail: ' + sinCuota;
+  if (fallados.length) final += '\n\nNo salieron: ' + fallados.join(', ');
+  final += '\n\nLa columna "Último recordatorio" quedo con la fecha de hoy.';
+
+  ui.alert('Listo', final, ui.ButtonSet.OK);
+}
+
+/** El cuerpo del mail de recordatorio. */
+function textoRecordatorio(persona) {
+  var lineas = ['Hola ' + persona.nombre + ',', ''];
+  lineas.push('Te recuerdo que todavía queda pendiente el pago de tu lugar:');
+  lineas.push('');
+
+  var donde = '';
+  persona.clases.forEach(function (c) {
+    var clase = SEMINARIOS[c.seminario] || {};
+    if (!donde && clase.donde) donde = clase.donde;
+    lineas.push('- ' + (clase.cuando || c.seminario) + ': ' + plata(c.monto));
+  });
+
+  if (persona.clases.length > 1) {
+    lineas.push('');
+    lineas.push('Total: ' + plata(persona.total));
+  }
+
+  if (donde) {
+    lineas.push('');
+    lineas.push('Dónde: ' + donde);
+  }
+
+  lineas.push('');
+  lineas.push('Para confirmar tu lugar, transferí al alias ' + PAGO.alias + ' y mandame el comprobante respondiendo este mail.');
+  lineas.push('');
+  lineas.push('Si ya transferiste, avisame y lo marco.');
+  lineas.push('');
+  lineas.push('Nos vemos,');
+  lineas.push(CONFIG.FIRMA);
+
+  return lineas.join('\n');
 }
