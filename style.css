@@ -344,259 +344,305 @@ section[id] {
   margin-bottom: 0;
 }
 
-/* ---- Resumen: cuantas de cada una ---- */
-.medallero-resumen {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1rem;
-  margin-bottom: 2.25rem;
-}
+/* ---- La medalla: disco metalico con cinta celeste y blanca ---- */
+.bloque-logros [data-medalla="oro"]    { --metal: var(--oro-metal);    --acento: var(--oro); }
+.bloque-logros [data-medalla="plata"]  { --metal: var(--plata-metal);  --acento: var(--plata); }
+.bloque-logros [data-medalla="bronce"] { --metal: var(--bronce-metal); --acento: var(--bronce); }
+.bloque-logros [data-medalla="hito"]   { --metal: var(--hito-metal);   --acento: var(--hito); }
 
-.resumen-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 1.25rem 0.75rem;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  backdrop-filter: blur(6px);
-  transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
-}
-
-.resumen-item:hover {
-  transform: translateY(-4px);
-  background: rgba(255, 255, 255, 0.07);
-}
-
-.resumen-item[data-medalla="oro"]:hover    { border-color: rgba(239, 184, 16, 0.55); }
-.resumen-item[data-medalla="plata"]:hover  { border-color: rgba(207, 214, 221, 0.55); }
-.resumen-item[data-medalla="bronce"]:hover { border-color: rgba(208, 142, 80, 0.55); }
-.resumen-item[data-medalla="hito"]:hover   { border-color: rgba(90, 169, 230, 0.55); }
-
-.resumen-disco {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.6), 0 3px 10px rgba(0, 0, 0, 0.5);
-}
-
-.resumen-item[data-medalla="oro"] .resumen-disco    { background: var(--oro-metal); }
-.resumen-item[data-medalla="plata"] .resumen-disco  { background: var(--plata-metal); }
-.resumen-item[data-medalla="bronce"] .resumen-disco { background: var(--bronce-metal); }
-.resumen-item[data-medalla="hito"] .resumen-disco   { background: var(--hito-metal); }
-
-.resumen-numero {
-  font-size: 2.4rem;
-  font-weight: 800;
-  line-height: 1;
-  color: #fff;
-  font-variant-numeric: tabular-nums;
-}
-
-.resumen-label {
-  font-size: 0.72rem;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: #9a9a9a;
-  text-align: center;
-}
-
-/* ---- Filtros ---- */
-.medallero-filtros {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-bottom: 2.5rem;
-}
-
-.medallero-filtro {
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #d0d0d0;
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  padding: 8px 20px;
-  border-radius: 50px;
-  cursor: pointer;
-  transition: all 0.25s ease;
-}
-
-.medallero-filtro:hover {
-  border-color: rgba(239, 184, 16, 0.6);
-  color: #efb810;
-}
-
-.medallero-filtro.activo {
-  background-color: #efb810;
-  border-color: #efb810;
-  color: #141414;
-}
-
-/* ---- Linea de tiempo ---- */
-.medallero-linea {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  position: relative;
-}
-
-/* El hilo vertical que une los anios */
-.medallero-linea::before {
-  content: '';
-  position: absolute;
-  left: 79px;
-  top: 6px;
-  bottom: 6px;
-  width: 2px;
-  background: linear-gradient(to bottom, transparent, rgba(239, 184, 16, 0.45) 8%, rgba(239, 184, 16, 0.45) 92%, transparent);
-}
-
-.medallero-fila {
-  display: grid;
-  grid-template-columns: 80px 1fr;
-  gap: 0 2rem;
-  padding-bottom: 1.5rem;
-}
-
-.medallero-fila[hidden] {
-  display: none;
-}
-
-.medallero-anio {
-  position: relative;
-  text-align: right;
-  padding-top: 0.9rem;
-  padding-right: 16px;
-}
-
-.medallero-anio span {
-  font-size: 1.35rem;
-  font-weight: 800;
-  color: #efb810;
-  letter-spacing: 1px;
-  font-variant-numeric: tabular-nums;
-}
-
-/* El punto sobre el hilo */
-.medallero-anio::after {
-  content: '';
-  position: absolute;
-  right: -5px;
-  top: 1.6rem;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background-color: #efb810;
-  box-shadow: 0 0 0 4px rgba(239, 184, 16, 0.18);
-}
-
-.medallero-tarjetas {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-/* ---- Tarjeta de cada medalla ---- */
-.medalla-tarjeta {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.9rem 1.25rem;
-  border-radius: 14px;
-  background: rgba(20, 20, 20, 0.62);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-left: 3px solid rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(8px);
-  transition: transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
-}
-
-.medalla-tarjeta:hover {
-  transform: translateX(6px);
-  background: rgba(30, 30, 30, 0.8);
-}
-
-.medalla-tarjeta[data-medalla="oro"]    { border-left-color: var(--oro); }
-.medalla-tarjeta[data-medalla="plata"]  { border-left-color: var(--plata); }
-.medalla-tarjeta[data-medalla="bronce"] { border-left-color: var(--bronce); }
-.medalla-tarjeta[data-medalla="hito"]   { border-left-color: var(--hito); }
-
-.medalla-tarjeta[hidden] {
-  display: none;
-}
-
-/* El disco metalico: el degradado imita el brillo de la medalla */
+/* Todo se mide con --tam, asi la misma medalla sirve chica en la lista y grande arriba */
 .medalla-disco {
-  flex-shrink: 0;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
+  --tam: 26px;
   position: relative;
-  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.65), inset 0 -2px 4px rgba(0, 0, 0, 0.35), 0 3px 8px rgba(0, 0, 0, 0.5);
+  flex-shrink: 0;
+  width: var(--tam);
+  height: calc(var(--tam) * 1.45);
+}
+
+.medalla-disco::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 20%;
+  width: 60%;
+  height: 55%;
+  background: linear-gradient(to right, #74acdf 33%, #fff 33% 67%, #74acdf 67%);
+  clip-path: polygon(0 0, 100% 0, 74% 100%, 26% 100%);
 }
 
 .medalla-disco::after {
   content: '';
   position: absolute;
-  inset: 7px;
+  bottom: 0;
+  left: 0;
+  width: var(--tam);
+  height: var(--tam);
   border-radius: 50%;
-  border: 1px solid rgba(0, 0, 0, 0.18);
+  background: var(--metal);
+  box-shadow:
+    inset 0 0 0 calc(var(--tam) * 0.09) rgba(255, 255, 255, 0.28),
+    inset 0 0 0 calc(var(--tam) * 0.13) rgba(0, 0, 0, 0.2),
+    0 3px 8px rgba(0, 0, 0, 0.5);
 }
 
-.medalla-tarjeta[data-medalla="oro"] .medalla-disco    { background: var(--oro-metal); }
-.medalla-tarjeta[data-medalla="plata"] .medalla-disco  { background: var(--plata-metal); }
-.medalla-tarjeta[data-medalla="bronce"] .medalla-disco { background: var(--bronce-metal); }
-.medalla-tarjeta[data-medalla="hito"] .medalla-disco   { background: var(--hito-metal); }
+/* Tokio fue participacion, no medalla: lleva una estrella y no la cinta */
+[data-medalla="hito"] > .medalla-disco {
+  height: var(--tam);
+}
+
+[data-medalla="hito"] > .medalla-disco::before {
+  z-index: 1;
+  inset: 22%;
+  width: auto;
+  height: auto;
+  background: #fff;
+  clip-path: polygon(50% 0, 62% 36%, 100% 36%, 69% 58%, 81% 95%, 50% 72%, 19% 95%, 31% 58%, 0 36%, 38% 36%);
+}
+
+/* ---- Destacados ---- */
+.destacados {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.destacado {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  border-radius: 18px;
+  background: rgba(16, 16, 16, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.destacado .medalla-disco {
+  --tam: 58px;
+}
+
+.destacado--foto {
+  position: relative;
+  grid-row: span 2;
+  align-items: flex-end;
+  min-height: 330px;
+  overflow: hidden;
+}
+
+.destacado--foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* El texto va sobre la foto: el degradado oscurece solo la parte de abajo */
+.destacado--foto::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(8, 8, 8, 0.97) 14%, rgba(8, 8, 8, 0.8) 42%, rgba(8, 8, 8, 0) 74%);
+}
+
+.destacado--foto .destacado-texto {
+  position: relative;
+  z-index: 1;
+}
+
+.destacado-kicker {
+  margin: 0 0 0.25rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--acento);
+}
+
+.destacado-titulo {
+  margin: 0 0 0.4rem;
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #fff;
+}
+
+/* sobre la foto el celeste se perdia contra los anillos */
+.destacado--foto .destacado-kicker {
+  color: #fff;
+}
+
+.destacado--foto .destacado-titulo {
+  font-size: 2.6rem;
+}
+
+.destacado-detalle {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: #cfcfcf;
+}
+
+/* ---- Totales, que ademas filtran ---- */
+.medallero-resumen {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.resumen-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  padding: 0.9rem 0.75rem;
+  border-radius: 14px;
+  background: rgba(16, 16, 16, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.resumen-item:hover {
+  border-color: var(--acento);
+}
+
+.resumen-item[aria-pressed="true"] {
+  border-color: var(--acento);
+  box-shadow: inset 0 0 0 1px var(--acento);
+  background: rgba(42, 42, 42, 0.92);
+}
+
+.resumen-item .medalla-disco {
+  --tam: 32px;
+}
+
+.resumen-texto {
+  display: flex;
+  flex-direction: column;
+}
+
+.resumen-numero {
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.resumen-label {
+  margin-top: 0.2rem;
+  font-size: 0.85rem;
+  line-height: 1.2;
+  color: #c4c4c4;
+}
+
+.medallero-estado {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  margin: 0.75rem 0;
+  font-size: 0.9rem;
+  color: #b9b9b9;
+}
+
+.medallero-todos {
+  padding: 8px 14px;
+  border: 1px solid rgba(239, 184, 16, 0.6);
+  border-radius: 50px;
+  background: transparent;
+  color: #efb810;
+  font-weight: 600;
+}
+
+.medallero-todos:hover {
+  background: rgba(239, 184, 16, 0.14);
+}
+
+/* ---- La lista completa, en dos columnas ---- */
+.medallero-panel {
+  padding: 1.25rem 2rem;
+  border-radius: 18px;
+  background: rgba(16, 16, 16, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.medallero-linea {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  columns: 2;
+  column-gap: 3.5rem;
+  column-rule: 1px solid rgba(239, 184, 16, 0.25);
+}
+
+.medallero-fila {
+  display: grid;
+  grid-template-columns: 58px 1fr;
+  gap: 0 0.75rem;
+  /* un año nunca queda partido entre las dos columnas */
+  break-inside: avoid;
+  padding: 0.35rem 0;
+}
+
+.medallero-anio {
+  margin: 0;
+  padding-top: 0.75rem;
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #efb810;
+  font-variant-numeric: tabular-nums;
+}
+
+.medalla-tarjeta {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.55rem 0;
+}
+
+.medalla-tarjeta + .medalla-tarjeta {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Filtrada, la linea separaria de una medalla que no se ve */
+.medallero-linea.filtrada .medalla-tarjeta {
+  border-top: 0;
+}
+
+.medallero-fila[hidden],
+.medalla-tarjeta[hidden] {
+  display: none;
+}
 
 .medalla-cuerpo {
+  flex: 1;
   min-width: 0;
 }
 
-/* El chip de texto distingue la medalla sin depender solo del color */
-.medalla-chip {
-  display: inline-block;
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  padding: 2px 9px;
-  border-radius: 50px;
-  margin-bottom: 0.3rem;
-}
-
-.medalla-tarjeta[data-medalla="oro"] .medalla-chip    { background: rgba(239, 184, 16, 0.16); color: var(--oro); }
-.medalla-tarjeta[data-medalla="plata"] .medalla-chip  { background: rgba(207, 214, 221, 0.16); color: var(--plata); }
-.medalla-tarjeta[data-medalla="bronce"] .medalla-chip { background: rgba(208, 142, 80, 0.18); color: var(--bronce); }
-.medalla-tarjeta[data-medalla="hito"] .medalla-chip   { background: rgba(90, 169, 230, 0.18); color: var(--hito); }
-
 .medalla-titulo {
-  font-size: 1.05rem;
+  margin: 0;
+  font-size: 1rem;
   font-weight: 700;
-  color: #fff;
-  margin: 0 0 0.15rem;
   line-height: 1.3;
+  color: #fff;
 }
 
 .medalla-detalle {
+  margin: 0;
   font-size: 0.87rem;
-  color: #a5a5a5;
-  margin: 0;
   line-height: 1.4;
+  color: #b0b0b0;
 }
 
-.medalla-sede {
-  color: #777;
-}
-
-.medallero-vacio {
-  text-align: center;
-  color: #888;
-  padding: 2rem 0 0;
-  margin: 0;
+/* El nombre del metal va escrito: la medalla no se distingue solo por el color */
+.medalla-chip {
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--acento);
 }
 
 /* ---- Mobile ---- */
@@ -614,79 +660,67 @@ section[id] {
     font-size: 0.95rem;
   }
 
+  .medallero-encabezado {
+    margin-bottom: 1.75rem;
+  }
+
+  .destacados {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .destacado {
+    gap: 1rem;
+    padding: 1.1rem;
+  }
+
+  .destacado .medalla-disco {
+    --tam: 46px;
+  }
+
+  .destacado--foto {
+    min-height: 260px;
+  }
+
+  .destacado-titulo {
+    font-size: 1.25rem;
+  }
+
+  .destacado--foto .destacado-titulo {
+    font-size: 2.1rem;
+  }
+
   .medallero-resumen {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .resumen-item {
+    justify-content: flex-start;
     gap: 0.75rem;
+    padding: 0.7rem 0.85rem;
   }
 
   .resumen-numero {
-    font-size: 2rem;
+    font-size: 1.6rem;
   }
 
-  .medallero-filtros {
-    gap: 0.4rem;
-    margin-bottom: 2rem;
+  .medallero-panel {
+    padding: 0.75rem 1rem;
   }
 
-  .medallero-filtro {
-    font-size: 0.75rem;
-    padding: 7px 15px;
-  }
-
-  /* En mobile el anio pasa a ser un encabezado arriba de sus medallas */
-  .medallero-linea::before {
-    left: 5px;
+  .medallero-linea {
+    columns: 1;
   }
 
   .medallero-fila {
-    grid-template-columns: 1fr;
-    gap: 0.6rem;
-    padding-left: 1.75rem;
-    padding-bottom: 1.25rem;
+    grid-template-columns: 48px 1fr;
+    gap: 0 0.5rem;
   }
 
   .medallero-anio {
-    text-align: left;
-    padding-top: 0;
-    padding-right: 0;
-  }
-
-  .medallero-anio::after {
-    right: auto;
-    left: -1.75rem;
-    top: 0.35rem;
-  }
-
-  .medalla-tarjeta {
-    gap: 0.8rem;
-    padding: 0.8rem 1rem;
-  }
-
-  .medalla-tarjeta:hover {
-    transform: none;
-  }
-
-  .medalla-disco {
-    width: 34px;
-    height: 34px;
-  }
-
-  .medalla-titulo {
-    font-size: 0.95rem;
-  }
-
-  .medalla-detalle {
-    font-size: 0.8rem;
-  }
-}
-
-@media (max-width: 400px) {
-  .resumen-label {
-    font-size: 0.65rem;
-  }
-
-  .resumen-numero {
-    font-size: 1.8rem;
+    font-size: 1.05rem;
   }
 }
 

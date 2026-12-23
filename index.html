@@ -186,272 +186,303 @@
       <p class="medallero-bajada">Doce años de carrera internacional, contados en medallas.</p>
     </div>
 
-    <!-- Resumen del medallero -->
-    <div class="medallero-resumen fade-up delay-1">
-      <div class="resumen-item" data-medalla="oro">
-        <span class="resumen-disco" aria-hidden="true"></span>
-        <span class="resumen-numero" data-total="11">0</span>
-        <span class="resumen-label">Oros</span>
-      </div>
-      <div class="resumen-item" data-medalla="plata">
-        <span class="resumen-disco" aria-hidden="true"></span>
-        <span class="resumen-numero" data-total="3">0</span>
-        <span class="resumen-label">Platas</span>
-      </div>
-      <div class="resumen-item" data-medalla="bronce">
-        <span class="resumen-disco" aria-hidden="true"></span>
-        <span class="resumen-numero" data-total="6">0</span>
-        <span class="resumen-label">Bronces</span>
-      </div>
-      <div class="resumen-item resumen-item--hito" data-medalla="hito">
-        <span class="resumen-disco" aria-hidden="true"></span>
-        <span class="resumen-numero" data-total="1">0</span>
-        <span class="resumen-label">Juego Olímpico</span>
-      </div>
+    <!-- Destacados: lo mas importante arriba, sin tener que buscarlo por anio -->
+    <div class="destacados fade-up delay-1">
+      <article class="destacado destacado--foto" data-medalla="hito">
+        <img src="img/entrevistas/tokio.jpg" alt="Los anillos olímpicos frente al estadio de Tokio" width="900" height="560" loading="lazy" decoding="async">
+        <div class="destacado-texto">
+          <p class="destacado-kicker">Juegos Olímpicos</p>
+          <h3 class="destacado-titulo">Tokio 2020</h3>
+          <p class="destacado-detalle">11.º puesto. Argentina no clasificaba en lucha masculina desde 1996.</p>
+        </div>
+      </article>
+      <article class="destacado" data-medalla="bronce">
+        <span class="medalla-disco" aria-hidden="true"></span>
+        <div class="destacado-texto">
+          <p class="destacado-kicker">Bronce · 2020</p>
+          <h3 class="destacado-titulo">Mundial</h3>
+          <p class="destacado-detalle">Serbia. El primer argentino en conseguir una medalla mundial.</p>
+        </div>
+      </article>
+      <article class="destacado" data-medalla="oro">
+        <span class="medalla-disco" aria-hidden="true"></span>
+        <div class="destacado-texto">
+          <p class="destacado-kicker">Oro · 2025</p>
+          <h3 class="destacado-titulo">Campeón panamericano</h3>
+          <p class="destacado-detalle">México. Su quinto oro panamericano.</p>
+        </div>
+      </article>
     </div>
 
-    <!-- Filtros -->
-    <div class="medallero-filtros fade-up delay-2" role="group" aria-label="Filtrar los logros por tipo de medalla">
-      <button type="button" class="medallero-filtro activo" data-filtro="todos" aria-pressed="true">Todos</button>
-      <button type="button" class="medallero-filtro" data-filtro="oro" aria-pressed="false">Oro</button>
-      <button type="button" class="medallero-filtro" data-filtro="plata" aria-pressed="false">Plata</button>
-      <button type="button" class="medallero-filtro" data-filtro="bronce" aria-pressed="false">Bronce</button>
-      <button type="button" class="medallero-filtro" data-filtro="hito" aria-pressed="false">Olímpico</button>
+    <!-- Totales. Cada uno es tambien el filtro de la lista de abajo -->
+    <div class="medallero-resumen fade-up delay-2" role="group" aria-label="Filtrar los logros por tipo de medalla">
+      <button type="button" class="resumen-item" data-medalla="oro" aria-pressed="false">
+        <span class="medalla-disco" aria-hidden="true"></span>
+        <span class="resumen-texto">
+          <span class="resumen-numero" data-total="11">11</span>
+          <span class="resumen-label">Oros</span>
+        </span>
+      </button>
+      <button type="button" class="resumen-item" data-medalla="plata" aria-pressed="false">
+        <span class="medalla-disco" aria-hidden="true"></span>
+        <span class="resumen-texto">
+          <span class="resumen-numero" data-total="3">3</span>
+          <span class="resumen-label">Platas</span>
+        </span>
+      </button>
+      <button type="button" class="resumen-item" data-medalla="bronce" aria-pressed="false">
+        <span class="medalla-disco" aria-hidden="true"></span>
+        <span class="resumen-texto">
+          <span class="resumen-numero" data-total="6">6</span>
+          <span class="resumen-label">Bronces</span>
+        </span>
+      </button>
+      <button type="button" class="resumen-item" data-medalla="hito" aria-pressed="false">
+        <span class="medalla-disco" aria-hidden="true"></span>
+        <span class="resumen-texto">
+          <span class="resumen-numero" data-total="1">1</span>
+          <span class="resumen-label">Juego Olímpico</span>
+        </span>
+      </button>
     </div>
+    <p class="medallero-estado">
+      <span id="medalleroTexto" aria-live="polite">Tocá un total para ver solo esas medallas</span>
+      <button type="button" class="medallero-todos" id="medalleroTodos" hidden>Ver todas</button>
+    </p>
 
-    <!-- Linea de tiempo -->
-    <ol class="medallero-linea" id="medalleroLinea">
-      <li class="medallero-fila fade-up" data-anio="2026">
-        <div class="medallero-anio"><span>2026</span></div>
-        <div class="medallero-tarjetas">
-          <article class="medalla-tarjeta" data-medalla="oro">
-            <span class="medalla-disco" aria-hidden="true"></span>
-            <div class="medalla-cuerpo">
+    <!-- La lista completa, por anio -->
+    <div class="medallero-panel fade-up">
+      <ol class="medallero-linea" id="medalleroLinea">
+        <li class="medallero-fila" data-anio="2026">
+          <p class="medallero-anio">2026</p>
+          <div class="medallero-tarjetas">
+            <article class="medalla-tarjeta" data-medalla="oro">
+              <span class="medalla-disco" aria-hidden="true"></span>
+              <div class="medalla-cuerpo">
+                <h3 class="medalla-titulo">Gran Premio de España</h3>
+                <p class="medalla-detalle">España</p>
+              </div>
               <span class="medalla-chip">Oro</span>
-              <h3 class="medalla-titulo">Gran Premio de España</h3>
-              <p class="medalla-detalle">España</p>
-            </div>
-          </article>
-          <article class="medalla-tarjeta" data-medalla="oro">
-            <span class="medalla-disco" aria-hidden="true"></span>
-            <div class="medalla-cuerpo">
+            </article>
+            <article class="medalla-tarjeta" data-medalla="oro">
+              <span class="medalla-disco" aria-hidden="true"></span>
+              <div class="medalla-cuerpo">
+                <h3 class="medalla-titulo">Juegos Sudamericanos</h3>
+                <p class="medalla-detalle">Argentina</p>
+              </div>
               <span class="medalla-chip">Oro</span>
-              <h3 class="medalla-titulo">Juegos Sudamericanos</h3>
-              <p class="medalla-detalle">Argentina</p>
-            </div>
-          </article>
-        </div>
-      </li>
-      <li class="medallero-fila fade-up" data-anio="2025">
-        <div class="medallero-anio"><span>2025</span></div>
-        <div class="medallero-tarjetas">
-          <article class="medalla-tarjeta" data-medalla="oro">
-            <span class="medalla-disco" aria-hidden="true"></span>
-            <div class="medalla-cuerpo">
+            </article>
+          </div>
+        </li>
+        <li class="medallero-fila" data-anio="2025">
+          <p class="medallero-anio">2025</p>
+          <div class="medallero-tarjetas">
+            <article class="medalla-tarjeta" data-medalla="oro">
+              <span class="medalla-disco" aria-hidden="true"></span>
+              <div class="medalla-cuerpo">
+                <h3 class="medalla-titulo">Campeón panamericano</h3>
+                <p class="medalla-detalle">Adulto libre <span class="medalla-sede">· México</span></p>
+              </div>
               <span class="medalla-chip">Oro</span>
-              <h3 class="medalla-titulo">Campeón panamericano</h3>
-              <p class="medalla-detalle">Adulto libre <span class="medalla-sede">· México</span></p>
-            </div>
-          </article>
-        </div>
-      </li>
-      <li class="medallero-fila fade-up" data-anio="2024">
-        <div class="medallero-anio"><span>2024</span></div>
-        <div class="medallero-tarjetas">
-          <article class="medalla-tarjeta" data-medalla="plata">
-            <span class="medalla-disco" aria-hidden="true"></span>
-            <div class="medalla-cuerpo">
+            </article>
+          </div>
+        </li>
+        <li class="medallero-fila" data-anio="2024">
+          <p class="medallero-anio">2024</p>
+          <div class="medallero-tarjetas">
+            <article class="medalla-tarjeta" data-medalla="plata">
+              <span class="medalla-disco" aria-hidden="true"></span>
+              <div class="medalla-cuerpo">
+                <h3 class="medalla-titulo">Panamericano</h3>
+                <p class="medalla-detalle">Adulto libre <span class="medalla-sede">· México</span></p>
+              </div>
               <span class="medalla-chip">Plata</span>
-              <h3 class="medalla-titulo">Panamericano</h3>
-              <p class="medalla-detalle">Adulto libre <span class="medalla-sede">· México</span></p>
-            </div>
-          </article>
-        </div>
-      </li>
-      <li class="medallero-fila fade-up" data-anio="2023">
-        <div class="medallero-anio"><span>2023</span></div>
-        <div class="medallero-tarjetas">
-          <article class="medalla-tarjeta" data-medalla="bronce">
-            <span class="medalla-disco" aria-hidden="true"></span>
-            <div class="medalla-cuerpo">
+            </article>
+          </div>
+        </li>
+        <li class="medallero-fila" data-anio="2023">
+          <p class="medallero-anio">2023</p>
+          <div class="medallero-tarjetas">
+            <article class="medalla-tarjeta" data-medalla="bronce">
+              <span class="medalla-disco" aria-hidden="true"></span>
+              <div class="medalla-cuerpo">
+                <h3 class="medalla-titulo">Juegos Panamericanos</h3>
+                <p class="medalla-detalle">Adulto libre <span class="medalla-sede">· Chile</span></p>
+              </div>
               <span class="medalla-chip">Bronce</span>
-              <h3 class="medalla-titulo">Juegos Panamericanos</h3>
-              <p class="medalla-detalle">Adulto libre <span class="medalla-sede">· Chile</span></p>
-            </div>
-          </article>
-          <article class="medalla-tarjeta" data-medalla="bronce">
-            <span class="medalla-disco" aria-hidden="true"></span>
-            <div class="medalla-cuerpo">
+            </article>
+            <article class="medalla-tarjeta" data-medalla="bronce">
+              <span class="medalla-disco" aria-hidden="true"></span>
+              <div class="medalla-cuerpo">
+                <h3 class="medalla-titulo">Juegos Panamericanos</h3>
+                <p class="medalla-detalle">Adulto libre <span class="medalla-sede">· Argentina</span></p>
+              </div>
               <span class="medalla-chip">Bronce</span>
-              <h3 class="medalla-titulo">Juegos Panamericanos</h3>
-              <p class="medalla-detalle">Adulto libre <span class="medalla-sede">· Argentina</span></p>
-            </div>
-          </article>
-        </div>
-      </li>
-      <li class="medallero-fila fade-up" data-anio="2022">
-        <div class="medallero-anio"><span>2022</span></div>
-        <div class="medallero-tarjetas">
-          <article class="medalla-tarjeta" data-medalla="oro">
-            <span class="medalla-disco" aria-hidden="true"></span>
-            <div class="medalla-cuerpo">
+            </article>
+          </div>
+        </li>
+        <li class="medallero-fila" data-anio="2022">
+          <p class="medallero-anio">2022</p>
+          <div class="medallero-tarjetas">
+            <article class="medalla-tarjeta" data-medalla="oro">
+              <span class="medalla-disco" aria-hidden="true"></span>
+              <div class="medalla-cuerpo">
+                <h3 class="medalla-titulo">Juegos Sudamericanos</h3>
+                <p class="medalla-detalle">Paraguay</p>
+              </div>
               <span class="medalla-chip">Oro</span>
-              <h3 class="medalla-titulo">Juegos Sudamericanos</h3>
-              <p class="medalla-detalle">Paraguay</p>
-            </div>
-          </article>
-          <article class="medalla-tarjeta" data-medalla="bronce">
-            <span class="medalla-disco" aria-hidden="true"></span>
-            <div class="medalla-cuerpo">
+            </article>
+            <article class="medalla-tarjeta" data-medalla="bronce">
+              <span class="medalla-disco" aria-hidden="true"></span>
+              <div class="medalla-cuerpo">
+                <h3 class="medalla-titulo">Panamericano</h3>
+                <p class="medalla-detalle">Adulto libre <span class="medalla-sede">· México</span></p>
+              </div>
               <span class="medalla-chip">Bronce</span>
-              <h3 class="medalla-titulo">Panamericano</h3>
-              <p class="medalla-detalle">Adulto libre <span class="medalla-sede">· México</span></p>
-            </div>
-          </article>
-        </div>
-      </li>
-      <li class="medallero-fila fade-up" data-anio="2020">
-        <div class="medallero-anio"><span>2020</span></div>
-        <div class="medallero-tarjetas">
-          <article class="medalla-tarjeta" data-medalla="hito">
-            <span class="medalla-disco" aria-hidden="true"></span>
-            <div class="medalla-cuerpo">
+            </article>
+          </div>
+        </li>
+        <li class="medallero-fila" data-anio="2020">
+          <p class="medallero-anio">2020</p>
+          <div class="medallero-tarjetas">
+            <article class="medalla-tarjeta" data-medalla="hito">
+              <span class="medalla-disco" aria-hidden="true"></span>
+              <div class="medalla-cuerpo">
+                <h3 class="medalla-titulo">Tokio 2020</h3>
+                <p class="medalla-detalle">11.º puesto <span class="medalla-sede">· Japón</span></p>
+              </div>
               <span class="medalla-chip">Olímpico</span>
-              <h3 class="medalla-titulo">Tokio 2020</h3>
-              <p class="medalla-detalle">11.º puesto <span class="medalla-sede">· Japón</span></p>
-            </div>
-          </article>
-          <article class="medalla-tarjeta" data-medalla="bronce">
-            <span class="medalla-disco" aria-hidden="true"></span>
-            <div class="medalla-cuerpo">
+            </article>
+            <article class="medalla-tarjeta" data-medalla="bronce">
+              <span class="medalla-disco" aria-hidden="true"></span>
+              <div class="medalla-cuerpo">
+                <h3 class="medalla-titulo">Mundial</h3>
+                <p class="medalla-detalle">Serbia</p>
+              </div>
               <span class="medalla-chip">Bronce</span>
-              <h3 class="medalla-titulo">Mundial</h3>
-              <p class="medalla-detalle">Serbia</p>
-            </div>
-          </article>
-          <article class="medalla-tarjeta" data-medalla="plata">
-            <span class="medalla-disco" aria-hidden="true"></span>
-            <div class="medalla-cuerpo">
+            </article>
+            <article class="medalla-tarjeta" data-medalla="plata">
+              <span class="medalla-disco" aria-hidden="true"></span>
+              <div class="medalla-cuerpo">
+                <h3 class="medalla-titulo">Panamericano</h3>
+                <p class="medalla-detalle">Adulto libre <span class="medalla-sede">· Canadá</span></p>
+              </div>
               <span class="medalla-chip">Plata</span>
-              <h3 class="medalla-titulo">Panamericano</h3>
-              <p class="medalla-detalle">Adulto libre <span class="medalla-sede">· Canadá</span></p>
-            </div>
-          </article>
-          <article class="medalla-tarjeta" data-medalla="bronce">
-            <span class="medalla-disco" aria-hidden="true"></span>
-            <div class="medalla-cuerpo">
+            </article>
+            <article class="medalla-tarjeta" data-medalla="bronce">
+              <span class="medalla-disco" aria-hidden="true"></span>
+              <div class="medalla-cuerpo">
+                <h3 class="medalla-titulo">Panamericano</h3>
+                <p class="medalla-detalle">Adulto libre <span class="medalla-sede">· Canadá</span></p>
+              </div>
               <span class="medalla-chip">Bronce</span>
-              <h3 class="medalla-titulo">Panamericano</h3>
-              <p class="medalla-detalle">Adulto libre <span class="medalla-sede">· Canadá</span></p>
-            </div>
-          </article>
-        </div>
-      </li>
-      <li class="medallero-fila fade-up" data-anio="2019">
-        <div class="medallero-anio"><span>2019</span></div>
-        <div class="medallero-tarjetas">
-          <article class="medalla-tarjeta" data-medalla="bronce">
-            <span class="medalla-disco" aria-hidden="true"></span>
-            <div class="medalla-cuerpo">
+            </article>
+          </div>
+        </li>
+        <li class="medallero-fila" data-anio="2019">
+          <p class="medallero-anio">2019</p>
+          <div class="medallero-tarjetas">
+            <article class="medalla-tarjeta" data-medalla="bronce">
+              <span class="medalla-disco" aria-hidden="true"></span>
+              <div class="medalla-cuerpo">
+                <h3 class="medalla-titulo">Panamericano</h3>
+                <p class="medalla-detalle">Adulto libre <span class="medalla-sede">· Buenos Aires</span></p>
+              </div>
               <span class="medalla-chip">Bronce</span>
-              <h3 class="medalla-titulo">Panamericano</h3>
-              <p class="medalla-detalle">Adulto libre <span class="medalla-sede">· Buenos Aires</span></p>
-            </div>
-          </article>
-        </div>
-      </li>
-      <li class="medallero-fila fade-up" data-anio="2018">
-        <div class="medallero-anio"><span>2018</span></div>
-        <div class="medallero-tarjetas">
-          <article class="medalla-tarjeta" data-medalla="plata">
-            <span class="medalla-disco" aria-hidden="true"></span>
-            <div class="medalla-cuerpo">
+            </article>
+          </div>
+        </li>
+        <li class="medallero-fila" data-anio="2018">
+          <p class="medallero-anio">2018</p>
+          <div class="medallero-tarjetas">
+            <article class="medalla-tarjeta" data-medalla="plata">
+              <span class="medalla-disco" aria-hidden="true"></span>
+              <div class="medalla-cuerpo">
+                <h3 class="medalla-titulo">Juegos Sudamericanos</h3>
+                <p class="medalla-detalle">Bolivia</p>
+              </div>
               <span class="medalla-chip">Plata</span>
-              <h3 class="medalla-titulo">Juegos Sudamericanos</h3>
-              <p class="medalla-detalle">Bolivia</p>
-            </div>
-          </article>
-        </div>
-      </li>
-      <li class="medallero-fila fade-up" data-anio="2017">
-        <div class="medallero-anio"><span>2017</span></div>
-        <div class="medallero-tarjetas">
-          <article class="medalla-tarjeta" data-medalla="oro">
-            <span class="medalla-disco" aria-hidden="true"></span>
-            <div class="medalla-cuerpo">
+            </article>
+          </div>
+        </li>
+        <li class="medallero-fila" data-anio="2017">
+          <p class="medallero-anio">2017</p>
+          <div class="medallero-tarjetas">
+            <article class="medalla-tarjeta" data-medalla="oro">
+              <span class="medalla-disco" aria-hidden="true"></span>
+              <div class="medalla-cuerpo">
+                <h3 class="medalla-titulo">Campeón sudamericano</h3>
+                <p class="medalla-detalle">Adulto libre <span class="medalla-sede">· Brasil</span></p>
+              </div>
               <span class="medalla-chip">Oro</span>
-              <h3 class="medalla-titulo">Campeón sudamericano</h3>
-              <p class="medalla-detalle">Adulto libre <span class="medalla-sede">· Brasil</span></p>
-            </div>
-          </article>
-          <article class="medalla-tarjeta" data-medalla="oro">
-            <span class="medalla-disco" aria-hidden="true"></span>
-            <div class="medalla-cuerpo">
+            </article>
+            <article class="medalla-tarjeta" data-medalla="oro">
+              <span class="medalla-disco" aria-hidden="true"></span>
+              <div class="medalla-cuerpo">
+                <h3 class="medalla-titulo">Campeón panamericano</h3>
+                <p class="medalla-detalle">Junior greco <span class="medalla-sede">· Perú</span></p>
+              </div>
               <span class="medalla-chip">Oro</span>
-              <h3 class="medalla-titulo">Campeón panamericano</h3>
-              <p class="medalla-detalle">Junior greco <span class="medalla-sede">· Perú</span></p>
-            </div>
-          </article>
-          <article class="medalla-tarjeta" data-medalla="oro">
-            <span class="medalla-disco" aria-hidden="true"></span>
-            <div class="medalla-cuerpo">
+            </article>
+            <article class="medalla-tarjeta" data-medalla="oro">
+              <span class="medalla-disco" aria-hidden="true"></span>
+              <div class="medalla-cuerpo">
+                <h3 class="medalla-titulo">Campeón panamericano</h3>
+                <p class="medalla-detalle">Junior libre <span class="medalla-sede">· Perú</span></p>
+              </div>
               <span class="medalla-chip">Oro</span>
-              <h3 class="medalla-titulo">Campeón panamericano</h3>
-              <p class="medalla-detalle">Junior libre <span class="medalla-sede">· Perú</span></p>
-            </div>
-          </article>
-        </div>
-      </li>
-      <li class="medallero-fila fade-up" data-anio="2016">
-        <div class="medallero-anio"><span>2016</span></div>
-        <div class="medallero-tarjetas">
-          <article class="medalla-tarjeta" data-medalla="oro">
-            <span class="medalla-disco" aria-hidden="true"></span>
-            <div class="medalla-cuerpo">
+            </article>
+          </div>
+        </li>
+        <li class="medallero-fila" data-anio="2016">
+          <p class="medallero-anio">2016</p>
+          <div class="medallero-tarjetas">
+            <article class="medalla-tarjeta" data-medalla="oro">
+              <span class="medalla-disco" aria-hidden="true"></span>
+              <div class="medalla-cuerpo">
+                <h3 class="medalla-titulo">Campeón sudamericano</h3>
+                <p class="medalla-detalle">Adulto libre <span class="medalla-sede">· Colombia</span></p>
+              </div>
               <span class="medalla-chip">Oro</span>
-              <h3 class="medalla-titulo">Campeón sudamericano</h3>
-              <p class="medalla-detalle">Adulto libre <span class="medalla-sede">· Colombia</span></p>
-            </div>
-          </article>
-          <article class="medalla-tarjeta" data-medalla="oro">
-            <span class="medalla-disco" aria-hidden="true"></span>
-            <div class="medalla-cuerpo">
+            </article>
+            <article class="medalla-tarjeta" data-medalla="oro">
+              <span class="medalla-disco" aria-hidden="true"></span>
+              <div class="medalla-cuerpo">
+                <h3 class="medalla-titulo">Campeón panamericano</h3>
+                <p class="medalla-detalle">Junior libre <span class="medalla-sede">· Venezuela</span></p>
+              </div>
               <span class="medalla-chip">Oro</span>
-              <h3 class="medalla-titulo">Campeón panamericano</h3>
-              <p class="medalla-detalle">Junior libre <span class="medalla-sede">· Venezuela</span></p>
-            </div>
-          </article>
-        </div>
-      </li>
-      <li class="medallero-fila fade-up" data-anio="2015">
-        <div class="medallero-anio"><span>2015</span></div>
-        <div class="medallero-tarjetas">
-          <article class="medalla-tarjeta" data-medalla="oro">
-            <span class="medalla-disco" aria-hidden="true"></span>
-            <div class="medalla-cuerpo">
+            </article>
+          </div>
+        </li>
+        <li class="medallero-fila" data-anio="2015">
+          <p class="medallero-anio">2015</p>
+          <div class="medallero-tarjetas">
+            <article class="medalla-tarjeta" data-medalla="oro">
+              <span class="medalla-disco" aria-hidden="true"></span>
+              <div class="medalla-cuerpo">
+                <h3 class="medalla-titulo">Campeón sudamericano</h3>
+                <p class="medalla-detalle">Adulto libre <span class="medalla-sede">· Argentina</span></p>
+              </div>
               <span class="medalla-chip">Oro</span>
-              <h3 class="medalla-titulo">Campeón sudamericano</h3>
-              <p class="medalla-detalle">Adulto libre <span class="medalla-sede">· Argentina</span></p>
-            </div>
-          </article>
-        </div>
-      </li>
-      <li class="medallero-fila fade-up" data-anio="2014">
-        <div class="medallero-anio"><span>2014</span></div>
-        <div class="medallero-tarjetas">
-          <article class="medalla-tarjeta" data-medalla="oro">
-            <span class="medalla-disco" aria-hidden="true"></span>
-            <div class="medalla-cuerpo">
+            </article>
+          </div>
+        </li>
+        <li class="medallero-fila" data-anio="2014">
+          <p class="medallero-anio">2014</p>
+          <div class="medallero-tarjetas">
+            <article class="medalla-tarjeta" data-medalla="oro">
+              <span class="medalla-disco" aria-hidden="true"></span>
+              <div class="medalla-cuerpo">
+                <h3 class="medalla-titulo">Campeón panamericano</h3>
+                <p class="medalla-detalle">Cadete <span class="medalla-sede">· Brasil</span></p>
+              </div>
               <span class="medalla-chip">Oro</span>
-              <h3 class="medalla-titulo">Campeón panamericano</h3>
-              <p class="medalla-detalle">Cadete <span class="medalla-sede">· Brasil</span></p>
-            </div>
-          </article>
-        </div>
-      </li>
-    </ol>
-
-    <p class="medallero-vacio" id="medalleroVacio" hidden>No hay logros de ese tipo.</p>
+            </article>
+          </div>
+        </li>
+      </ol>
+    </div>
 
   </div>
 </section>
@@ -1583,42 +1614,50 @@ if (formulario) {
     const linea = document.getElementById('medalleroLinea');
     if (!linea) return;
 
-    /* ---- Filtros por tipo de medalla ---- */
-    const filtros = document.querySelectorAll('.medallero-filtro');
+    /* ---- Los totales filtran la lista. Tocar de nuevo el mismo muestra todas ---- */
+    const totales = document.querySelectorAll('.resumen-item');
     const filas = linea.querySelectorAll('.medallero-fila');
-    const vacio = document.getElementById('medalleroVacio');
+    const texto = document.getElementById('medalleroTexto');
+    const verTodas = document.getElementById('medalleroTodos');
+    const textoInicial = texto.textContent;
 
-    function aplicarFiltro(tipo) {
-      let visibles = 0;
-
+    function filtrar(tipo) {
       filas.forEach(fila => {
-        const tarjetas = fila.querySelectorAll('.medalla-tarjeta');
         let enFila = 0;
-
-        tarjetas.forEach(tarjeta => {
-          const coincide = tipo === 'todos' || tarjeta.dataset.medalla === tipo;
+        fila.querySelectorAll('.medalla-tarjeta').forEach(tarjeta => {
+          const coincide = !tipo || tarjeta.dataset.medalla === tipo;
           tarjeta.hidden = !coincide;
           if (coincide) enFila++;
         });
-
         // El año se esconde cuando ninguna de sus medallas quedó a la vista
         fila.hidden = enFila === 0;
-        visibles += enFila;
       });
 
-      if (vacio) vacio.hidden = visibles > 0;
+      let elegido = null;
+      totales.forEach(total => {
+        const activo = total.dataset.medalla === tipo;
+        total.setAttribute('aria-pressed', String(activo));
+        if (activo) elegido = total;
+      });
+
+      linea.classList.toggle('filtrada', !!tipo);
+      verTodas.hidden = !tipo;
+      texto.textContent = elegido
+        ? 'Mostrando: ' + elegido.querySelector('.resumen-numero').dataset.total + ' ' + elegido.querySelector('.resumen-label').textContent.toLowerCase()
+        : textoInicial;
     }
 
-    filtros.forEach(boton => {
-      boton.addEventListener('click', () => {
-        filtros.forEach(b => {
-          b.classList.remove('activo');
-          b.setAttribute('aria-pressed', 'false');
-        });
-        boton.classList.add('activo');
-        boton.setAttribute('aria-pressed', 'true');
-        aplicarFiltro(boton.dataset.filtro);
+    totales.forEach(total => {
+      total.addEventListener('click', () => {
+        const yaEstaba = total.getAttribute('aria-pressed') === 'true';
+        filtrar(yaEstaba ? null : total.dataset.medalla);
       });
+    });
+
+    verTodas.addEventListener('click', () => {
+      filtrar(null);
+      // El boton se esconde: el foco del teclado pasa a los totales y no se pierde
+      totales[0].focus({ preventScroll: true });
     });
 
     /* ---- Contadores del resumen ---- */
